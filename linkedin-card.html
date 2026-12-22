@@ -1,0 +1,432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HarvestCore ERP — LinkedIn Showcase Graphic</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1400px;
+      height: 900px;
+      overflow: hidden;
+      font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "SF Pro Display", sans-serif;
+      background: #0A1D13;
+      color: #FFFFFF;
+    }
+
+    .canvas {
+      position: relative;
+      width: 1400px;
+      height: 900px;
+      padding: 46px 56px 40px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background:
+        radial-gradient(circle at 12% 14%, rgba(63, 166, 96, 0.28), transparent 44%),
+        radial-gradient(circle at 88% 82%, rgba(47, 142, 78, 0.34), transparent 46%),
+        radial-gradient(circle at 60% 28%, rgba(167, 223, 183, 0.10), transparent 42%),
+        linear-gradient(135deg, #091B12 0%, #102B1D 52%, #0C2317 100%);
+      overflow: hidden;
+    }
+
+    /* Subtle engineering grid */
+    .canvas::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255, 255, 255, 0.032) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.032) 1px, transparent 1px);
+      background-size: 44px 44px;
+      pointer-events: none;
+    }
+
+    .top-bar {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 13px;
+    }
+
+    .brand-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(140, 245, 169, 0.28);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+    }
+
+    .brand-txt strong {
+      display: block;
+      font-size: 21px;
+      font-weight: 800;
+      letter-spacing: 0.07em;
+      color: #FFFFFF;
+      line-height: 1.05;
+    }
+    .brand-txt span {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #84DF9E;
+      margin-top: 2px;
+    }
+
+    .top-pills {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .pill {
+      padding: 8px 15px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #DDF5E5;
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      backdrop-filter: blur(8px);
+    }
+
+    .pill.live {
+      background: rgba(47, 142, 78, 0.24);
+      border-color: rgba(114, 232, 147, 0.45);
+      color: #A7F7BE;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #4ADE80;
+      box-shadow: 0 0 10px #4ADE80;
+    }
+
+    /* Main Split Stage */
+    .stage {
+      position: relative;
+      z-index: 3;
+      display: grid;
+      grid-template-columns: 440px 1fr;
+      gap: 36px;
+      align-items: center;
+      flex: 1;
+      margin: 18px 0 14px;
+    }
+
+    .copy-col h1 {
+      font-size: 46px;
+      line-height: 1.09;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 18px;
+      color: #FFFFFF;
+    }
+
+    .copy-col h1 .accent {
+      background: linear-gradient(120deg, #86EFAC 0%, #34D399 60%, #A7F3D0 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .copy-col p {
+      font-size: 16.5px;
+      line-height: 1.56;
+      color: rgba(226, 243, 232, 0.84);
+      margin-bottom: 24px;
+    }
+
+    .feature-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 24px;
+    }
+
+    .feat-chip {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(167, 223, 183, 0.16);
+      font-size: 13px;
+      font-weight: 700;
+      color: #EDF8F0;
+    }
+
+    .feat-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 6px;
+      background: rgba(63, 166, 96, 0.28);
+      color: #7CF2A1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .platforms-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+    }
+
+    .plat-tag {
+      padding: 6px 11px;
+      border-radius: 8px;
+      background: rgba(16, 43, 29, 0.9);
+      border: 1px solid rgba(132, 223, 158, 0.26);
+      font-size: 12px;
+      font-weight: 700;
+      color: #B4EFC5;
+    }
+
+    /* Right Layered Mockup Stage */
+    .visual-col {
+      position: relative;
+      height: 620px;
+    }
+
+    .window-frame {
+      position: absolute;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #FFFFFF;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 32px 70px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(132, 223, 158, 0.18);
+    }
+
+    .mac-chrome {
+      height: 28px;
+      background: #F1F5F2;
+      border-bottom: 1px solid #E2EAE4;
+      padding: 0 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .mac-dots {
+      display: flex;
+      gap: 6px;
+    }
+    .mac-dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+    }
+    .mac-url {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #556B5E;
+      background: #FFFFFF;
+      padding: 2px 12px;
+      border-radius: 6px;
+      border: 1px solid #E2EAE4;
+    }
+
+    .win-primary {
+      top: 0;
+      left: 0;
+      width: 685px;
+      z-index: 2;
+    }
+
+    .win-primary img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .win-secondary {
+      bottom: 6px;
+      right: 0;
+      width: 560px;
+      z-index: 4;
+      box-shadow: 0 36px 80px rgba(0, 0, 0, 0.65), 0 0 0 2px rgba(114, 232, 147, 0.35);
+    }
+
+    .win-secondary img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    .floating-stat {
+      position: absolute;
+      top: 18px;
+      right: 12px;
+      z-index: 5;
+      background: rgba(14, 37, 24, 0.92);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(114, 232, 147, 0.38);
+      border-radius: 16px;
+      padding: 14px 16px;
+      width: 215px;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.45);
+    }
+
+    .floating-stat .k-lbl {
+      font-size: 11px;
+      font-weight: 700;
+      color: #84DF9E;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    .floating-stat .k-val {
+      font-size: 26px;
+      font-weight: 800;
+      margin: 4px 0 3px;
+      color: #FFFFFF;
+    }
+
+    .floating-stat .k-sub {
+      font-size: 11.5px;
+      color: rgba(226, 243, 232, 0.78);
+    }
+
+    .bottom-bar {
+      position: relative;
+      z-index: 3;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.11);
+      font-size: 13.5px;
+      color: rgba(226, 243, 232, 0.8);
+    }
+
+    .bottom-links {
+      display: flex;
+      gap: 24px;
+      font-weight: 700;
+      color: #A7F3D0;
+    }
+  </style>
+</head>
+<body>
+  <div class="canvas">
+    <div class="top-bar">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg width="30" height="30" viewBox="0 0 64 64" fill="none">
+            <path d="M32 52 C32 34, 22 22, 9 18 C10 34, 18 46, 32 52 Z" fill="#48B86B"/>
+            <path d="M32 52 C32 31, 44 18, 56 12 C55 32, 47 46, 32 52 Z" fill="#86EFAC"/>
+            <path d="M32 52 C31 39, 34 29, 41 21 C36 30, 35 40, 32 52 Z" fill="#FFFFFF"/>
+            <rect x="30.2" y="48" width="3.6" height="8" rx="1.8" fill="#86EFAC"/>
+          </svg>
+        </div>
+        <div class="brand-txt">
+          <strong>HARVESTCORE</strong>
+          <span>FOOD MANUFACTURING ERP</span>
+        </div>
+      </div>
+
+      <div class="top-pills">
+        <span class="pill live"><span class="dot"></span> Live Interactive Demo</span>
+        <span class="pill">Open Source · MIT License</span>
+      </div>
+    </div>
+
+    <div class="stage">
+      <div class="copy-col">
+        <h1>Smarter Factory Operations, <span class="accent">Every Device.</span></h1>
+        <p>
+          Full-stack food manufacturing ERP built from scratch with 4-tier RBAC, real-time line telemetry, HACCP cold-chain compliance, and instant QR lot traceability.
+        </p>
+
+        <div class="feature-list">
+          <div class="feat-chip"><span class="feat-check">✓</span> True OEE &amp; Pareto</div>
+          <div class="feat-chip"><span class="feat-check">✓</span> HACCP Thermal CCPs</div>
+          <div class="feat-chip"><span class="feat-check">✓</span> QR Lot Traceability</div>
+          <div class="feat-chip"><span class="feat-check">✓</span> Worker Floor Kiosk</div>
+          <div class="feat-chip"><span class="feat-check">✓</span> Drag &amp; Drop Gantt</div>
+          <div class="feat-chip"><span class="feat-check">✓</span> Shift Digital Sign-Off</div>
+        </div>
+
+        <div class="platforms-row">
+          <span class="plat-tag">macOS Native .app</span>
+          <span class="plat-tag">Windows</span>
+          <span class="plat-tag">Linux</span>
+          <span class="plat-tag">iPhone (iOS)</span>
+          <span class="plat-tag">Android</span>
+          <span class="plat-tag">Live Web PWA</span>
+        </div>
+      </div>
+
+      <div class="visual-col">
+        <!-- Main macOS Dashboard Frame -->
+        <div class="window-frame win-primary">
+          <div class="mac-chrome">
+            <div class="mac-dots">
+              <span style="background:#FF5F56;"></span>
+              <span style="background:#FFBD2E;"></span>
+              <span style="background:#27C93F;"></span>
+            </div>
+            <div class="mac-url">bafalaaz.github.io/HarvestCore-ERP</div>
+            <div style="width:42px;"></div>
+          </div>
+          <img src="screenshots/dashboard-overview.png" alt="HarvestCore ERP Executive Dashboard" />
+        </div>
+
+        <!-- Floating Stat Card -->
+        <div class="floating-stat">
+          <div class="k-lbl">Plant Telemetry</div>
+          <div class="k-val">98.5% QC</div>
+          <div class="k-sub">4 Lines · Live SSE Sync · 9 RBAC Roles</div>
+        </div>
+
+        <!-- Secondary Live Monitoring + HACCP Frame -->
+        <div class="window-frame win-secondary">
+          <div class="mac-chrome">
+            <div class="mac-dots">
+              <span style="background:#FF5F56;"></span>
+              <span style="background:#FFBD2E;"></span>
+              <span style="background:#27C93F;"></span>
+            </div>
+            <div class="mac-url">Live Monitoring · HACCP Cold-Chain Gauges</div>
+            <div style="width:42px;"></div>
+          </div>
+          <img src="screenshots/live-monitoring-haccp.png" alt="HarvestCore ERP Live Monitoring & HACCP" />
+        </div>
+      </div>
+    </div>
+
+    <div class="bottom-bar">
+      <div>Built with Zero Frontend Dependencies · Native Swift WKWebView · SQLite + SSE Real-Time Sync</div>
+      <div class="bottom-links">
+        <span>🌐 bafalaaz.github.io/HarvestCore-ERP</span>
+        <span>💻 github.com/bafalaAz/HarvestCore-ERP</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
