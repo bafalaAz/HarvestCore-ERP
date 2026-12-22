@@ -1,0 +1,71 @@
+name: Build All Platforms & Deploy Public Web
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+jobs:
+  deploy-pages:
+    name: Deploy Public Web & PWA (GitHub Pages)
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: "."
+      - id: deployment
+        uses: actions/deploy-pages@v4
+
+  build-desktop:
+    name: Build Desktop (${{ matrix.os }})
+    strategy:
+      matrix:
+        include:
+          - os: macos-latest
+            cmd: npm run build:mac
+          - os: windows-latest
+            cmd: npm run build:win
+          - os: ubuntu-latest
+            cmd: npm run build:linux
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - run: npm install
+      - run: ${{ matrix.cmd }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: harvestcore-desktop-${{ matrix.os }}
+          path: dist/desktop/*
+
+  build-android:
+    name: Build Android APK (Capacitor)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 17
+      - run: npm install
+      - run: npm run mobile:android
+      - run: cd android && chmod +x gradlew && ./gradlew assembleDebug
+      - uses: actions/upload-artifact@v4
+        with:
+          name: harvestcore-android-apk
+          path: android/app/build/outputs/apk/debug/*.apk

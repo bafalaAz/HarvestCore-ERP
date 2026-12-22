@@ -1,0 +1,306 @@
+/* FoodFlow ERP — Animations, Transitions & Motion System */
+
+/* Page & View Entrance */
+@keyframes viewEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(14px) scale(0.992);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes cardReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(16px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes slideInRight {
+  0% {
+    opacity: 0;
+    transform: translateX(18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInLeft {
+  0% {
+    opacity: 0;
+    transform: translateX(-18px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes modalSpring {
+  0% {
+    opacity: 0;
+    transform: translateY(18px) scale(0.95);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes backdropFade {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes toastEnter {
+  0% {
+    opacity: 0;
+    transform: translateX(36px) scale(0.94);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes toastExit {
+  0% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(40px) scale(0.92);
+  }
+}
+
+/* Login Auth Shake on Invalid Credentials */
+@keyframes authShake {
+  0%, 100% { transform: translateX(0); }
+  18% { transform: translateX(-8px); }
+  36% { transform: translateX(7px); }
+  54% { transform: translateX(-5px); }
+  72% { transform: translateX(4px); }
+  88% { transform: translateX(-2px); }
+}
+
+/* Live Beacon & Telemetry Pulse */
+@keyframes livePulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(30, 142, 62, 0.55);
+  }
+  70% {
+    box-shadow: 0 0 0 8px rgba(30, 142, 62, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(30, 142, 62, 0);
+  }
+}
+
+@keyframes alertPulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(217, 48, 37, 0.5);
+  }
+  70% {
+    box-shadow: 0 0 0 7px rgba(217, 48, 37, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(217, 48, 37, 0);
+  }
+}
+
+/* Running Progress Bar Shimmer */
+@keyframes barShimmer {
+  0% {
+    background-position: -200% 0;
+  }
+  100% {
+    background-position: 200% 0;
+  }
+}
+
+/* Chart Path & Bar Animations */
+@keyframes drawStroke {
+  from {
+    stroke-dashoffset: var(--stroke-len, 600);
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes barGrowUp {
+  0% {
+    transform: scaleY(0);
+    opacity: 0.35;
+  }
+  100% {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInArea {
+  0% { opacity: 0; }
+  100% { opacity: 1; }
+}
+
+@keyframes spinSlow {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes floatGentle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
+}
+
+@keyframes loginCardEnter {
+  0% {
+    opacity: 0;
+    transform: translateY(22px) scale(0.97);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes loginExit {
+  0% {
+    opacity: 1;
+    transform: scale(1);
+    filter: blur(0px);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.03);
+    filter: blur(6px);
+  }
+}
+
+@keyframes appShellEnter {
+  0% {
+    opacity: 0;
+    transform: scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes scanSweep {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(220%); }
+}
+
+/* Utility Animation Classes */
+.view-animate {
+  animation: viewEnter 340ms var(--ease-spring) both;
+}
+
+.stagger-card {
+  animation: cardReveal 420ms var(--ease-spring) both;
+}
+.stagger-card:nth-child(1) { animation-delay: 25ms; }
+.stagger-card:nth-child(2) { animation-delay: 75ms; }
+.stagger-card:nth-child(3) { animation-delay: 125ms; }
+.stagger-card:nth-child(4) { animation-delay: 175ms; }
+.stagger-card:nth-child(5) { animation-delay: 225ms; }
+.stagger-card:nth-child(6) { animation-delay: 275ms; }
+
+.slide-panel-animate {
+  animation: slideInRight 300ms var(--ease-spring) both;
+}
+
+.shake-error {
+  animation: authShake 420ms ease both;
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--ff-success);
+  display: inline-block;
+  animation: livePulse 2s infinite;
+}
+
+.alert-dot-pulse {
+  animation: alertPulse 2.2s infinite;
+}
+
+.spin-once {
+  animation: spinSlow 620ms var(--ease-spring);
+}
+
+.chart-line-draw {
+  stroke-dasharray: var(--stroke-len, 600);
+  stroke-dashoffset: 0;
+  animation: drawStroke 850ms var(--ease-spring) both;
+}
+
+.chart-bar-grow {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: barGrowUp 650ms var(--ease-spring) both;
+}
+
+.chart-area-fade {
+  animation: fadeInArea 700ms ease 180ms both;
+}
+
+.progress-fill-running {
+  background-image: linear-gradient(
+    90deg,
+    var(--ff-forest-700) 0%,
+    var(--ff-leaf-400) 45%,
+    var(--ff-forest-700) 90%
+  );
+  background-size: 200% 100%;
+  animation: barShimmer 2.8s linear infinite;
+}
+
+/* Interactive Tactile Hover & Press Transitions */
+.ff-card-hover {
+  transition: transform var(--dur-base) var(--ease-spring),
+              box-shadow var(--dur-base) var(--ease-spring),
+              border-color var(--dur-fast) ease;
+}
+.ff-card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--ff-shadow-md);
+  border-color: var(--ff-border-strong);
+}
+
+.btn-tactile {
+  transition: transform 140ms var(--ease-spring),
+              background-color var(--dur-fast) ease,
+              box-shadow var(--dur-base) var(--ease-spring),
+              border-color var(--dur-fast) ease,
+              color var(--dur-fast) ease;
+}
+.btn-tactile:hover:not(:disabled) {
+  transform: translateY(-1px);
+}
+.btn-tactile:active:not(:disabled) {
+  transform: translateY(0) scale(0.975);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

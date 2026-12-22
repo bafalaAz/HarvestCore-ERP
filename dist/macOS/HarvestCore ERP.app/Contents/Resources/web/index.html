@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>HarvestCore ERP — Food Manufacturing &amp; Production Operations</title>
+  <meta name="description" content="HarvestCore ERP — Cross-platform food manufacturing production management software for macOS, Windows, Linux, iOS, Android, and Web." />
+  <meta name="theme-color" content="#1E5631" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="HarvestCore ERP" />
+
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/icons/icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png" />
+
+  <!-- Optional Google Font with zero-latency native system fallback when offline -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/tokens.css" />
+  <link rel="stylesheet" href="css/animations.css" />
+  <link rel="stylesheet" href="css/login.css" />
+  <link rel="stylesheet" href="css/layout.css" />
+  <link rel="stylesheet" href="css/components.css" />
+</head>
+<body>
+  <div id="app-root"></div>
+
+  <!-- Core Data, Store, Auth, UI & Charts -->
+  <script src="js/data.js"></script>
+  <script src="js/store.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/auth.js"></script>
+
+  <!-- All 10 FoodFlow ERP Views & Supporting Modules -->
+  <script src="js/views/dashboard.js"></script>
+  <script src="js/views/notifications.js"></script>
+  <script src="js/views/production-overview.js"></script>
+  <script src="js/views/production-orders.js"></script>
+  <script src="js/views/create-order.js"></script>
+  <script src="js/views/production-planning.js"></script>
+  <script src="js/views/production-lines.js"></script>
+  <script src="js/views/line-details.js"></script>
+  <script src="js/views/monitoring.js"></script>
+  <script src="js/views/enterprise-suite.js"></script>
+  <script src="js/views/erp-modules.js"></script>
+
+  <!-- Main Router & Telemetry Controller -->
+  <script src="js/app.js"></script>
+</body>
+</html>

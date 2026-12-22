@@ -1,0 +1,9 @@
+node_modules/
+www/
+dist/desktop/
+android/
+ios/
+data/
+.DS_Store
+*.log
+__pycache__/

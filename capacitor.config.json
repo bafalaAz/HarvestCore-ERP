@@ -1,0 +1,17 @@
+{
+  "appId": "com.harvestcore.erp",
+  "appName": "HarvestCore ERP",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https"
+  },
+  "ios": {
+    "contentInset": "automatic",
+    "backgroundColor": "#F4F7F5"
+  },
+  "android": {
+    "backgroundColor": "#F4F7F5",
+    "allowMixedContent": true
+  }
+}

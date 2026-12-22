@@ -1,0 +1,175 @@
+/* FoodFlow ERP — Design Tokens & Base Theme */
+:root {
+  /* Brand Greens (FoodFlow ERP) */
+  --ff-forest-900: #123820;
+  --ff-forest-800: #18482A;
+  --ff-forest-700: #1E5631;
+  --ff-forest-600: #24683B;
+  --ff-leaf-500: #2F8E4E;
+  --ff-leaf-400: #3FA660;
+  --ff-leaf-300: #6CC486;
+  --ff-leaf-200: #A7DFB7;
+  --ff-mint-100: #E4F4E9;
+  --ff-mint-50: #F1F8F3;
+
+  /* Neutral Surfaces */
+  --ff-bg: #F4F7F5;
+  --ff-bg-subtle: #EEF3F0;
+  --ff-surface: #FFFFFF;
+  --ff-surface-elevated: #FFFFFF;
+  --ff-border: #E4EBE6;
+  --ff-border-strong: #D3DFD7;
+  --ff-divider: #EDF2EE;
+
+  /* Text Hierarchy */
+  --ff-text-primary: #14221B;
+  --ff-text-secondary: #4E6056;
+  --ff-text-muted: #7B8E83;
+  --ff-text-inverse: #FFFFFF;
+
+  /* Semantic Status Tokens */
+  --ff-success: #1E8E3E;
+  --ff-success-bg: #E6F6EC;
+  --ff-success-text: #15682D;
+  --ff-info: #2B7DE9;
+  --ff-info-bg: #E8F2FE;
+  --ff-info-text: #195BB5;
+  --ff-warning: #E59500;
+  --ff-warning-bg: #FEF4E1;
+  --ff-warning-text: #A86400;
+  --ff-danger: #D93025;
+  --ff-danger-bg: #FDECEC;
+  --ff-danger-text: #B42318;
+  --ff-neutral: #6B7280;
+  --ff-neutral-bg: #EFF2F5;
+  --ff-neutral-text: #4B5563;
+
+  /* Role Colors */
+  --role-manager-bg: #E6F4EA;
+  --role-manager-text: #144D27;
+  --role-supervisor-bg: #E8F2FE;
+  --role-supervisor-text: #195BB5;
+  --role-leader-bg: #F3EBFE;
+  --role-leader-text: #6B21A8;
+  --role-worker-bg: #FEF4E1;
+  --role-worker-text: #9A5B00;
+
+  /* Elevation */
+  --ff-shadow-xs: 0 1px 2px rgba(15, 42, 29, 0.04);
+  --ff-shadow-sm: 0 2px 10px rgba(15, 42, 29, 0.045);
+  --ff-shadow-md: 0 8px 24px rgba(15, 42, 29, 0.08);
+  --ff-shadow-lg: 0 20px 50px rgba(12, 36, 24, 0.14);
+  --ff-shadow-glow: 0 8px 24px rgba(30, 86, 49, 0.22);
+
+  /* Radii */
+  --ff-radius-xs: 6px;
+  --ff-radius-sm: 10px;
+  --ff-radius-md: 14px;
+  --ff-radius-lg: 18px;
+  --ff-radius-xl: 24px;
+  --ff-radius-pill: 9999px;
+
+  /* Motion */
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-smooth: cubic-bezier(0.4, 0, 0.2, 1);
+  --dur-fast: 150ms;
+  --dur-base: 240ms;
+  --dur-slow: 420ms;
+  --dur-chart: 750ms;
+
+  /* Dimensions */
+  --sidebar-width: 244px;
+  --topbar-height: 68px;
+  --mobile-tab-height: 66px;
+
+  /* Font */
+  --ff-font: "Plus Jakarta Sans", "Inter", -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+}
+
+/* Optional Soft Dark Mode (user-selectable in Settings, Light is FoodFlow default) */
+[data-theme="dark"] {
+  --ff-bg: #0D1511;
+  --ff-bg-subtle: #131E18;
+  --ff-surface: #16231C;
+  --ff-surface-elevated: #1C2C23;
+  --ff-border: #24372D;
+  --ff-border-strong: #2F473A;
+  --ff-divider: #1F3128;
+  --ff-text-primary: #ECF5EF;
+  --ff-text-secondary: #A9BEB1;
+  --ff-text-muted: #769081;
+  --ff-mint-100: #1B3926;
+  --ff-mint-50: #162E20;
+  --ff-success-bg: rgba(30, 142, 62, 0.18);
+  --ff-success-text: #6EE798;
+  --ff-info-bg: rgba(43, 125, 233, 0.18);
+  --ff-info-text: #7DB8FF;
+  --ff-warning-bg: rgba(229, 149, 0, 0.18);
+  --ff-warning-text: #FCD377;
+  --ff-danger-bg: rgba(217, 48, 37, 0.18);
+  --ff-danger-text: #FF8E87;
+  --ff-neutral-bg: rgba(156, 163, 175, 0.16);
+  --ff-neutral-text: #CBD5E1;
+  --ff-shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.25);
+  --ff-shadow-md: 0 10px 28px rgba(0, 0, 0, 0.36);
+  --ff-shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: var(--ff-font);
+  background: var(--ff-bg);
+  color: var(--ff-text-primary);
+  font-size: 14px;
+  line-height: 1.48;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* Custom sleek scrollbars */
+::-webkit-scrollbar {
+  width: 7px;
+  height: 7px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(30, 86, 49, 0.18);
+  border-radius: 99px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(30, 86, 49, 0.32);
+}

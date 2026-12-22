@@ -1,0 +1,61 @@
+{
+  "name": "harvestcore-erp",
+  "version": "1.0.0",
+  "description": "HarvestCore ERP — Cross-Platform Food Manufacturing & Production Operations Software (macOS, Windows, Linux, Android, iOS, Web)",
+  "main": "desktop/main.js",
+  "author": "HarvestCore ERP Operations",
+  "license": "MIT",
+  "scripts": {
+    "start:web": "python3 server.py",
+    "start:desktop": "electron .",
+    "build:mac": "electron-builder --mac",
+    "build:win": "electron-builder --win",
+    "build:linux": "electron-builder --linux",
+    "build:all-desktop": "electron-builder -mwl",
+    "prepare:mobile": "node -e \"const fs=require('fs');fs.rmSync('www',{recursive:true,force:true});fs.mkdirSync('www',{recursive:true});for(const f of ['index.html','manifest.webmanifest','sw.js'])fs.copyFileSync(f,'www/'+f);for(const d of ['css','js','assets'])fs.cpSync(d,'www/'+d,{recursive:true});\"",
+    "mobile:android": "npm run prepare:mobile && npx cap add android && npx cap sync android",
+    "mobile:ios": "npm run prepare:mobile && npx cap add ios && npx cap sync ios",
+    "mobile:sync": "npm run prepare:mobile && npx cap sync"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.0",
+    "electron": "^33.2.0",
+    "electron-builder": "^25.1.8"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/core": "^6.2.0",
+    "@capacitor/ios": "^6.2.0"
+  },
+  "build": {
+    "appId": "com.harvestcore.erp",
+    "productName": "HarvestCore ERP",
+    "directories": {
+      "output": "dist/desktop"
+    },
+    "files": [
+      "index.html",
+      "manifest.webmanifest",
+      "sw.js",
+      "css/**/*",
+      "js/**/*",
+      "assets/**/*",
+      "desktop/main.js",
+      "desktop/preload.js"
+    ],
+    "mac": {
+      "category": "public.app-category.business",
+      "icon": "assets/icons/icon.icns",
+      "target": ["dmg", "zip"]
+    },
+    "win": {
+      "icon": "assets/icons/icon.ico",
+      "target": ["nsis", "portable"]
+    },
+    "linux": {
+      "icon": "assets/icons/icon-512.png",
+      "category": "Office",
+      "target": ["AppImage", "deb"]
+    }
+  }
+}
